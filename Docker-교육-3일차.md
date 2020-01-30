@@ -34,6 +34,7 @@ $ docker network create devapp-net
 2. mongo db container 생성
 ```
 $ docker run -d --name mongodb --network=devapp-net mongo:4
+```
 3. backend container 생성
 ```
 $ docker run -d --name backend --network devapp-net -e PORT=8000 -e GUESTBOOK_DB_ADDR=mongodb:27017 dbgurum/doc-kor:devbackend_v1
@@ -43,4 +44,6 @@ $ docker run -d --name backend --network devapp-net -e PORT=8000 -e GUESTBOOK_DB
 $ docker run -d --name frontend -p 3000:8000 --network devapp-net -e PORT=8000 -e GUESTBOOT_API_ADDR=backend:8000 dbgurum/doc-kor:devfrontend_v1
 ```
 
-#### 4. MariaDB - Sharding(분산DB Partition)
+#### 4. MariaDB - Sharding using Spider(분산DB Partition)
+: Spider Storage engine 
+: Sharding은 쓰기 능력 향상
