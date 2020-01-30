@@ -26,6 +26,21 @@ $ docker run -it --name data_share -v /data_share ubuntu /bin/bash
 $ docker run -it --name data_share_c1 --volumes-from data_share ubuntu /bin/bash
 $ docker run -it --name data_share_c2 --volumes-from data_share ubuntu /bin/bash
 ```
-#### 3. 
+#### 3. Guestbook 만들기
+1. network 생성
+```
+$ docker network create devapp-net
+```
+2. mongo db container 생성
+```
+$ docker run -d --name mongodb --network=devapp-net mongo:4
+3. backend container 생성
+```
+$ docker run -d --name backend --network devapp-net -e PORT=8000 -e GUESTBOOK_DB_ADDR=mongodb:27017 dbgurum/doc-kor:devbackend_v1
+```
+4. frontend container 생성
+```
+$ docker run -d --name frontend -p 3000:8000 --network devapp-net -e PORT=8000 -e GUESTBOOT_API_ADDR=backend:8000 dbgurum/doc-kor:devfrontend_v1
+```
 
 #### 4. MariaDB - Sharding(분산DB Partition)
