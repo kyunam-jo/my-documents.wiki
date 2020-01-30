@@ -1,4 +1,4 @@
-■ Docker를 이용한 MariaDB sharding 구축 
+# Docker를 이용한 MariaDB sharding 구축 
 (write 성능 향상, read 성능 향상은 replication)
 ```
 -- terminal 1(spider)			spider-db 	master
