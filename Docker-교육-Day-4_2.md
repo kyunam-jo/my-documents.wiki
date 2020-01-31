@@ -25,9 +25,17 @@
     ```
 3. registry container run
     ```
-    $ docker run -d --name local_registry -e SETTINGS_FLAVER=dev -e STORAGE_PATH=/home/jeff/priv_regi -v /opt/data/registry:/home/jeff/priv_regi -p 5000:5000 registry
+    $ docker run -d --name local_registry \
+    -e SETTINGS_FLAVER=dev -e STORAGE_PATH=/home/jeff/priv_regi \
+    -v /opt/data/registry:/home/jeff/priv_regi \
+    -p 5000:5000 \
+    registry
     ```
 4. registry web ui 
     ```
-    $ docker run -it -p 9999:8080 --name registry-web --link local_registry -e REGISTRY_URL=http://192.168.56.107:50Y_NAME=192.168.56.107:5000 hyper/docker-registry-web
+    $ docker run -it -p 9999:8080 --name registry-web \
+    --link local_registry \
+    -e REGISTRY_URL=http://192.168.56.107:5000/v2 \
+    -e REGISTRY_NAME=192.168.56.107:5000 \
+    hyper/docker-registry-web
     ```
