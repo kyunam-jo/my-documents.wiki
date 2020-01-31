@@ -31,7 +31,7 @@
     -p 5000:5000 \
     registry
     ```
-4. registry web ui ()
+4. registry web ui (https://hub.docker.com/r/hyper/docker-registry-web)
     ```
     $ docker run -it -p 9999:8080 --name registry-web \
     --link local_registry \
