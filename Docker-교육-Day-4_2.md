@@ -1,11 +1,11 @@
 ## Docker Private Registry
 ### Docker registry 설치
-1. registry image download ( + docker registry web )
+#### 1. registry image download ( + docker registry web )
     ```
     $ docker pull registry
     $ docker pull hyper/docker-registry-web
     ```
-2. insecure-registry 설정 추가
+#### 2. insecure-registry 설정 추가
     ```
     $ docker system info
     ...
@@ -23,7 +23,7 @@
       127.0.0.0/8
     ...
     ```
-3. registry container run
+#### 3. registry container run
     ```
     $ docker run -d --name local_registry \
     -e SETTINGS_FLAVER=dev -e STORAGE_PATH=/home/jeff/priv_regi \
@@ -31,7 +31,7 @@
     -p 5000:5000 \
     registry
     ```
-4. registry web ui 
+#### 4. registry web ui 
     ```
     $ docker run -it -p 9999:8080 --name registry-web \
     --link local_registry \
